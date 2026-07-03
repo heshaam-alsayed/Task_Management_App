@@ -17,13 +17,11 @@ const loginSchema = z.object({
 
 export type LoginFormData = z.infer<typeof loginSchema>;
 
-export function useLoginForm() {
+export function useLoginForm(redirect: string | undefined) {
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
   const dispatch = useAppDispatch();
-  const searchParams = useSearchParams();
 
-  const redirect = searchParams.get("redirect");
   const form = useForm<LoginFormData>({
     resolver: zodResolver(loginSchema),
     defaultValues: {

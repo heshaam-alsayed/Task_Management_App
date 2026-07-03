@@ -13,6 +13,7 @@ import ArrowMenu from "./ArrowMenu";
 import LogoutIcon from "../icons/LogoutIcon";
 import { useAppDispatch } from "@/app/store/hooks";
 import { toggleSidebar } from "@/app/store/features/ui/uiSlice";
+import StatisticsIcon from "../icons/StatisticsIcon";
 
 type SidebarProps = {
   collapsed: boolean;
@@ -30,10 +31,14 @@ export default function Sidebar({ collapsed }: SidebarProps) {
     {
       name: "Projects",
       href: "/project",
-      icon: (
-        <FolderIcon color={pathname === "/project" ? "#003D9B" : "#041B3C"} />
-      ),
-      isActive: pathname === "/project" || pathname.includes('/add'),
+      icon: <FolderIcon color={pathname === "/project" ? "#003D9B" : "#041B3C"} />,
+      isActive: pathname === "/project" || pathname.includes("/add"),
+    },
+    {
+      name: "My Statistics",
+      href: `/my-statistics`,
+      icon: <StatisticsIcon color={pathname.includes("/my-statistics") ? "#003D9B" : "#041B3C"} />,
+      isActive: pathname.includes("/my-statistics"),
     },
   ];
 
@@ -42,43 +47,27 @@ export default function Sidebar({ collapsed }: SidebarProps) {
       {
         name: "Project Epics",
         href: `/project/${projectId}/epics`,
-        icon: (
-          <EpicsIcon
-            color={pathname.includes("/epics") ? "#003D9B" : "#041B3C"}
-          />
-        ),
+        icon: <EpicsIcon color={pathname.includes("/epics") ? "#003D9B" : "#041B3C"} />,
         isActive: pathname.includes("/epics"),
       },
       {
         name: "Project Tasks",
         href: `/project/${projectId}/tasks?view=board`,
-        icon: (
-          <TaskIcon
-            color={pathname.includes("/tasks") ? "#003D9B" : "#041B3C"}
-          />
-        ),
+        icon: <TaskIcon color={pathname.includes("/tasks") ? "#003D9B" : "#041B3C"} />,
         isActive: pathname.includes("/tasks"),
       },
       {
         name: "Project Members",
         href: `/project/${projectId}/members`,
-        icon: (
-          <MembersIcon
-            color={pathname.includes("/members") ? "#003D9B" : "#041B3C"}
-          />
-        ),
+        icon: <MembersIcon color={pathname.includes("/members") ? "#003D9B" : "#041B3C"} />,
         isActive: pathname.includes("/members"),
       },
       {
         name: "Project Details",
         href: `/project/${projectId}/edit`,
-        icon: (
-          <DetailsIcon
-            color={pathname.includes("/edit") ? "#003D9B" : "#041B3C"}
-          />
-        ),
+        icon: <DetailsIcon color={pathname.includes("/edit") ? "#003D9B" : "#041B3C"} />,
         isActive: pathname.includes("/edit"),
-      },
+      }
     );
   }
 
@@ -91,19 +80,14 @@ export default function Sidebar({ collapsed }: SidebarProps) {
       `}
     >
       <div className="flex h-full flex-col justify-between">
-        {/* Top */}
         <div>
-          {/* Logo */}
           <div className="pb-8">
             <div className="flex items-center gap-3">
               <LogoIcon />
-              <span className="text-foreground font-bold text-[20px]">
-                TASKLY
-              </span>
+              <span className="text-foreground font-bold text-[20px]">TASKLY</span>
             </div>
           </div>
 
-          {/* Nav */}
           <ul className="flex flex-col gap-1">
             {navLinks.map((link) => (
               <li key={link.href}>
@@ -121,12 +105,8 @@ export default function Sidebar({ collapsed }: SidebarProps) {
           </ul>
         </div>
 
-        {/* Bottom */}
         <div className="flex flex-col gap-2 pt-6 border-t border-[#C3C6D633]">
-          <button
-            onClick={() => dispatch(toggleSidebar())}
-            className="flex items-center gap-3 p-2"
-          >
+          <button onClick={() => dispatch(toggleSidebar())} className="flex items-center gap-3 p-2">
             <ArrowMenu />
             Collapse
           </button>

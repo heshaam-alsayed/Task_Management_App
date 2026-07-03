@@ -9,6 +9,7 @@ import { BoardItem } from "@/types/task";
 import { updateTaskStatusAction } from "@/server-actions/tasks/updateTaskStatus";
 import { useAppDispatch, useAppSelector } from "@/app/store/hooks";
 import { setGlobalBoardData, setGlobalListData } from "@/app/store/features/tasks/taskSlice";
+import { statuses } from "@/lib/helper/statusTasks";
 
 type Status = "loading" | "success" | "error";
 
@@ -21,16 +22,6 @@ export const useProjectTasks = () => {
   const [error, setError] = useState<string | null>(null);
   const [initialRender, setInitialRender] = useState(true);
   const searchTitle = searchParams.get("title") || "";
-  const statuses = [
-    "TO_DO",
-    "IN_PROGRESS",
-    "BLOCKED",
-    "IN_REVIEW",
-    "READY_FOR_QA",
-    "REOPENED",
-    "READY_FOR_PRODUCTION",
-    "DONE",
-  ];
 
   const [boardData, setBoardData] = useState<BoardItem[]>(
     statuses.map((status) => ({

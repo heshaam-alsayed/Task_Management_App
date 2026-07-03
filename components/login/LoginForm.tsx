@@ -6,8 +6,11 @@ import AuthFooter from "../shared/AuthFooter";
 import AuthHeader from "../shared/AuthHeader";
 import { useLoginForm } from "@/hooks/useLoginForm";
 
-export default function LoginForm() {
-  const { form, isLoading, onSubmit } = useLoginForm();
+type Props = {
+  redirect?: string;
+};
+export default function LoginForm({ redirect }: Props) {
+  const { form, isLoading, onSubmit } = useLoginForm(redirect);
   const {
     register,
     handleSubmit,

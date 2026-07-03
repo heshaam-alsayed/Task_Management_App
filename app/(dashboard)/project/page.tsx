@@ -1,10 +1,8 @@
-import { Suspense } from "react";
+import { connection } from "next/server";
 import GetAllProjects from "@/components/projects/GetAllProjects";
 
-export default function Page() {
-  return (
-    <Suspense fallback={null}>
-      <GetAllProjects />
-    </Suspense>
-  );
+export default async function Page() {
+  await connection();
+
+  return <GetAllProjects />;
 }

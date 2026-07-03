@@ -6,6 +6,7 @@ import { ITaskDetails } from "@/types/task";
 import React, { useEffect, useRef, useState } from "react";
 import { useFormContext } from "react-hook-form";
 import DropDownIcon from "../icons/DropDownIcon";
+import { useClickOutside } from "@/customHooks/useClickOutside";
 
 type Props = {
   task: ITaskDetails | null;
@@ -24,19 +25,11 @@ export default function TaskAssignee({ task, membersOptions, updateField }: Prop
 
   const dropdownRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    function handleClickOutside(event: MouseEvent) {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
-        setIsOpen(false);
-      }
-    }
-
-    document.addEventListener("mousedown", handleClickOutside);
-
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-    };
-  }, []);
+  useClickOutside({
+    ref: dropdownRef,
+    isOpen: isOpen,
+    setIsOpen: setIsOpen,
+  })
 
   const handleChangeAssignee = async (memberId: string | null) => {
     try {
