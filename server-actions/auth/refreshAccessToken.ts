@@ -10,7 +10,7 @@ export async function refreshAccessToken() {
     const refresh_token = cookieStore.get("refresh_token")?.value;
     console.log(refresh_token);
     if (!refresh_token) {
-      throw "No refresh token";
+      return { success: false, error: "No refresh token" };
     }
 
     const res = await apiFetch({
@@ -30,8 +30,8 @@ export async function refreshAccessToken() {
       secure: process.env.NODE_ENV === "production",
     });
 
-    return res.data;
-  } catch (error) {
-    throw typeof error === "string" ? error : "Refresh failed";
+    return { success: true, data: res.data };
+  } catch (error: any) {
+    return { success: false, error: error?.message || error || "Refresh failed" };
   }
 }

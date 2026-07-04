@@ -25,12 +25,12 @@ export async function resetPasswordAction({
 
     return {
       success: true,
-      message: "Password updated successfully",
+      data: { message: "Password updated successfully" },
     };
   } catch (error: any) {
-    throw (
-      error || error.message || error.msg ||
-      "Failed to update password"
-    );
+    return {
+      success: false,
+      error: error?.message || error?.msg || error || "Failed to update password",
+    };
   }
 }

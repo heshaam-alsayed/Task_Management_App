@@ -71,13 +71,24 @@ export const useProjectTasks = () => {
       const limit = currentStatus.limit.toString();
       const offset = currentStatus.offset.toString();
 
-      const { data, totalCount } = await getAllProjectTasksAction({
+      const result = await getAllProjectTasksAction({
         projectId,
         status,
         limit,
         offset,
         searchValue: searchTitle,
       });
+
+      if (!result.success) {
+        setBoardData((prev) =>
+          prev.map((item) => (item.key === status ? { ...item, loading: false } : item))
+        );
+        setError(result.error || "Error loading tasks Or Network Error");
+        return;
+      }
+
+      const data = result.data!;
+      const totalCount = result.totalCount!;
 
       setBoardData((prev) =>
         prev.map((item) =>
@@ -123,13 +134,25 @@ export const useProjectTasks = () => {
     try {
       const limit = current.limit.toString();
       const offset = current.offset.toString();
-      const { data, totalCount } = await getAllProjectTasksAction({
+      const result = await getAllProjectTasksAction({
         projectId,
         status,
         limit,
         offset,
         searchValue: searchTitle,
       });
+
+      if (!result.success) {
+        setBoardData((prev) =>
+          prev.map((item) => (item.key === status ? { ...item, loadingMore: false } : item))
+        );
+        setError(result.error || "Error loading More tasks");
+        return;
+      }
+
+      const data = result.data!;
+      const totalCount = result.totalCount!;
+
       setBoardData((prev) =>
         prev.map((item) => {
           if (item.key === status) {

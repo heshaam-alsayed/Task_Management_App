@@ -20,8 +20,8 @@ export async function updateTaskStatusAction(taskId: string, body: requestBody) 
       },
       body: JSON.stringify(body),
     });
-    return result.data;
-  } catch (error) {
-    throw error || "Error in netwok or internal server";
+    return { success: true, data: result.data };
+  } catch (error: any) {
+    return { success: false, error: error?.message || error || "Error in network or internal server" };
   }
 }

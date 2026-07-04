@@ -39,8 +39,8 @@ export async function login(loginData: LoginFormData) {
       maxAge: refreshMaxAge,
     });
 
-    return response.data.user.user_metadata;
-  } catch (error) {
-    throw error || "Network or internal server error";
+    return { success: true, data: response.data.user.user_metadata };
+  } catch (error: any) {
+    return { success: false, error: error?.message || error || "Network or internal server error" };
   }
 }

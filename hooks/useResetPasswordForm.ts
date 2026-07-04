@@ -119,13 +119,18 @@ export function useResetPasswordForm(token?: string) {
         token,
       });
 
-      toast.success(result.message);
+      if (!result.success) {
+        toast.error(result.error || "Failed to update password");
+        return;
+      }
+
+      toast.success(result.data!.message);
 
       setTimeout(() => {
         router.replace("/login");
       }, 3000);
     } catch (error: any) {
-      toast.error(error.message || error.msg || "Failed to update password");
+      toast.error(error.message || "Failed to update password");
     } finally {
       setIsLoading(false);
     }

@@ -63,6 +63,10 @@ export const useStatistics = () => {
     try {
       setLoadingProjects(true);
       const res = await getAllProjectsAction();
+      if (!res.success) {
+        toast.error(res.error || "Error in network or internal server error");
+        return;
+      }
       setProjects(res.data);
     } catch (error: any) {
       toast.error(error.message || "Error in network or internal server error");
@@ -97,8 +101,12 @@ export const useStatistics = () => {
         p_project_id: filters.projectId || null,
         p_status: filters.status || null,
       };
-      const data = await getTasksCalendarStatsAction(filteredBody);
-      setStatsData(data);
+      const result = await getTasksCalendarStatsAction(filteredBody);
+      if (!result.success) {
+        toast.error(result.error || "Error in network or internal server error");
+        return;
+      }
+      setStatsData(result.data);
     } catch (error: any) {
       toast.error(error.message || "Error in network or internal server error");
     } finally {
@@ -116,8 +124,12 @@ export const useStatistics = () => {
         p_start_date: filters.startDate,
         p_end_date: filters.endDate,
       };
-      const data = await getTotalTasksPerProjectAction(filteredBody);
-      setTotalTasksData(data);
+      const result = await getTotalTasksPerProjectAction(filteredBody);
+      if (!result.success) {
+        toast.error(result.error || "Error in network or internal server error");
+        return;
+      }
+      setTotalTasksData(result.data);
     } catch (error: any) {
       toast.error(error.message || "Error in network or internal server error");
     } finally {

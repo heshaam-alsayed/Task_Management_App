@@ -14,7 +14,7 @@ export const AddProjectMemberAction = async (body: RequestMemberBody) => {
     const cookieStore = await cookies();
     const token = cookieStore.get(accessToken)?.value;
     if (!token) {
-      throw "Unauthorized: missing access token";
+      return { success: false, error: "Unauthorized: missing access token" };
     }
     const result = await apiFetch({
       path: `/rest/v1/rpc/invite_member`,
@@ -25,8 +25,8 @@ export const AddProjectMemberAction = async (body: RequestMemberBody) => {
       },
       body: JSON.stringify(body),
     });
-    return result.data;
-  } catch (error) {
-    throw error || "Network or internal server error";
+    return { success: true, data: result.data };
+  } catch (error: any) {
+    return { success: false, error: error?.message || error || "Network or internal server error" };
   }
 };

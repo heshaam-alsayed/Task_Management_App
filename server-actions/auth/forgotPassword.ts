@@ -18,13 +18,14 @@ export async function forgotPasswordAction(
 
     return {
       success: true,
-      message:
-        "If an account exists with this email, we've sent a password reset link.",
+      data: {
+        message: "If an account exists with this email, we've sent a password reset link.",
+      },
     };
   } catch (error: any) {
-    throw (
-      error || error.message || error.msg ||
-      "Internet Connection Failed or Internal Server Error"
-    );
+    return {
+      success: false,
+      error: error?.message || error?.msg || error || "Internet Connection Failed or Internal Server Error",
+    };
   }
 }

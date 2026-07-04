@@ -79,7 +79,11 @@ export default function TasksBoardView({
     setBoardData(updatedBoardData);
     console.log("updated success");
     try {
-      await updateTaskStatusAction(taskId, { status: newStatus });
+      const result = await updateTaskStatusAction(taskId, { status: newStatus });
+      if (!result.success) {
+        toast.error(result.error || "Error in update Status");
+        setBoardData(prevData);
+      }
     } catch (error: any) {
       toast.error(error.message || "Error in update Status");
       setBoardData(prevData);

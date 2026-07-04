@@ -31,7 +31,10 @@ export function useForgotPasswordForm() {
 
   const sendRequest = async (email: string) => {
     const result = await forgotPasswordAction({ email });
-    return result;
+    if (!result.success) {
+      throw new Error(result.error || "Something went wrong");
+    }
+    return result.data!;
   };
 
   const canSubmit = !isLoading && timeLeft === 0 && tries < MAX_TRIES;

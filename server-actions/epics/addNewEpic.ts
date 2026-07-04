@@ -17,8 +17,8 @@ export const addNewEpicAction = async (body: RequestEpicBody) => {
       body: JSON.stringify(body),
     });
 
-    return result.data;
-  } catch (error) {
-    throw error || "Network or internal server error";
+    return { success: true, data: result.data };
+  } catch (error: any) {
+    return { success: false, error: error?.message || error || "Network or internal server error" };
   }
 };

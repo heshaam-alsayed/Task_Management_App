@@ -39,9 +39,8 @@ export default async function signup(signupData: SignupFormData) {
       REFRESH_TOKEN_OPTIONS,
     );
 
-    return response.data.user.user_metadata;
-  } catch (error) {
-    console.error("error signup", error);
-    throw typeof error === "string" ? error : "Failed to create account";
+    return { success: true, data: response.data.user.user_metadata };
+  } catch (error: any) {
+    return { success: false, error: error?.message || error || "Failed to create account" };
   }
 }

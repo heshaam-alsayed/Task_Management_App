@@ -15,7 +15,7 @@ export async function logoutAction() {
 
       return {
         success: true,
-        message: "Already logged out",
+        data: { message: "Already logged out" },
       };
     }
 
@@ -33,9 +33,10 @@ export async function logoutAction() {
     if (!response.ok && response.status !== 204) {
       const errorData = await response.json().catch(() => null);
 
-      throw new Error(
-        errorData?.message || "Logout failed"
-      );
+      return {
+        success: false,
+        error: errorData?.message || "Logout failed",
+      };
     }
 
     cookieStore.delete(accessToken);
@@ -43,11 +44,12 @@ export async function logoutAction() {
 
     return {
       success: true,
-      message: "Logged out successfully",
+      data: { message: "Logged out successfully" },
     };
   } catch (error: any) {
-    throw new Error(
-      error?.message || "Internal server error"
-    );
+    return {
+      success: false,
+      error: error?.message || "Internal server error",
+    };
   }
 }

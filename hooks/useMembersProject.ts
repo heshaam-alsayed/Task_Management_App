@@ -40,8 +40,12 @@ export const useMembersProject = () => {
       setStatus("loading");
       setError(null);
       const result = await fetchMembersProject(projectId);
-      console.log(result);
-      setData(result);
+      if (!result.success) {
+        setError(result.error || "Failed to load project members. Please try again.");
+        setStatus("error");
+        return;
+      }
+      setData(result.data);
       setStatus("success");
     } catch (err: any) {
       setError(
@@ -62,7 +66,12 @@ export const useMembersProject = () => {
       setRetryLoading(true);
       const result = await fetchMembersProject(projectId);
 
-      setData(result);
+      if (!result.success) {
+        setError(result.error || "Failed to load project members. Please try again.");
+        return;
+      }
+
+      setData(result.data);
       setError(null);
       setStatus("success");
     } catch (err: any) {
@@ -84,7 +93,11 @@ export const useMembersProject = () => {
         p_base_url: process.env.NEXT_PUBLIC_BASE_URL as string,
       };
       console.log(body);
-      await AddProjectMemberAction(body);
+      const result = await AddProjectMemberAction(body);
+      if (!result.success) {
+        toast.error(result.error || "Error in network or internal server error");
+        return;
+      }
       toast.success("Invitation sent successfully");
     } catch (error: any) {
       toast.error(error.message || "Error in network or internal server error");
@@ -103,10 +116,13 @@ export const useMembersProject = () => {
         router.replace(`/login?redirect=${encodeURIComponent(`/invite?token=${token}`)}`);
         return;
       }
-      const data = await AcceptInvitationAction({
+      const result = await AcceptInvitationAction({
         p_token: token,
       });
-      console.log(data);
+      if (!result.success) {
+        toast.error(result.error || "Error in network or internal server error");
+        return;
+      }
       toast.success("Invitation accepted successfully");
       router.push("/project");
     } catch (error: any) {

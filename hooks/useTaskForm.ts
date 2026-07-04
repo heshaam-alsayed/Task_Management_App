@@ -109,6 +109,11 @@ export const useTaskForm = () => {
         projectId,
       });
 
+      if (!result.success) {
+        toast.error(result.error || "Error when fetch Project Epics");
+        return;
+      }
+
       setEpics(result.data || []);
     } catch (err: any) {
       toast.error(err.message || "Error when fetch Project Epics");
@@ -151,7 +156,11 @@ export const useTaskForm = () => {
   const onSubmit = async (data: NewTaskFormData) => {
     try {
       setLoading(true);
-      await addNewTaskAction(data);
+      const result = await addNewTaskAction(data);
+      if (!result.success) {
+        toast.error(result.error || "Error in network or internal server error");
+        return;
+      }
       form.reset({
         title: "",
         description: null,
@@ -172,8 +181,12 @@ export const useTaskForm = () => {
       if (!selectedTaskId) return;
       setLoading(true);
       setError(null);
-      const data = await getTaskDetailsAction(projectId, selectedTaskId);
-      const taskData = data[0];
+      const result = await getTaskDetailsAction(projectId, selectedTaskId);
+      if (!result.success) {
+        setError(result.error || "Task Id Not Found OR Error in Network");
+        return;
+      }
+      const taskData = result.data[0];
       form.reset({
         title: taskData.title,
         description: taskData.description,

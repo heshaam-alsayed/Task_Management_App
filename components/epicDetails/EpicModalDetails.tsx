@@ -84,7 +84,12 @@ export default function EpicModalDetails() {
 
       const res = await getAllEpicTasksAction(selectedEpicId);
 
-      setTasks(res || []);
+      if (!res.success) {
+        setError(res.error || "Error fetching tasks from server");
+        return;
+      }
+
+      setTasks(res.data || []);
     } catch (err: any) {
       setError(err?.message || "Error fetching tasks from server");
     } finally {

@@ -79,12 +79,17 @@ export function useEpicForm() {
     try {
       if (!selectedEpicId) return;
       setFetching(true);
-      const data = await getOneEpicAction({
+      const result = await getOneEpicAction({
         projectId,
         epicId: selectedEpicId,
       });
 
-      const epic = data?.[0];
+      if (!result.success) {
+        toast.error(result.error || "Failed to fetch epic");
+        return;
+      }
+
+      const epic = result.data?.[0];
       form.reset({
         title: epic?.title ?? "",
         description: epic?.description ?? "",
@@ -147,7 +152,11 @@ export function useEpicForm() {
         deadline: data.deadline ? data.deadline : undefined,
       };
       console.log(body);
-      await addNewEpicAction(body);
+      const result = await addNewEpicAction(body);
+      if (!result.success) {
+        toast.error(result.error || "Error in network or internal server error");
+        return;
+      }
       toast.success("new Epic Created successfully");
       form.reset({});
       router.push(`/project/${projectId}/epics`);

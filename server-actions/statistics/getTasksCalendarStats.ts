@@ -15,7 +15,7 @@ export const getTasksCalendarStatsAction = async (filteredBody: FilteredBody) =>
     const token = cookiesStore.get(accessToken)?.value;
 
     if (!token) {
-      throw "Unauthorized: missing access token";
+      return { success: false, error: "Unauthorized: missing access token" };
     }
     const response = await apiFetch({
       path: `/rest/v1/rpc/get_tasks_calendar_stats`,
@@ -26,8 +26,8 @@ export const getTasksCalendarStatsAction = async (filteredBody: FilteredBody) =>
       },
       body: JSON.stringify(filteredBody),
     });
-    return response.data;
-  } catch (error) {
-    throw error || "Network or internal server error";
+    return { success: true, data: response.data };
+  } catch (error: any) {
+    return { success: false, error: error?.message || error || "Network or internal server error" };
   }
 };

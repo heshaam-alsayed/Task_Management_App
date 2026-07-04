@@ -8,52 +8,43 @@ import { createAsyncThunk } from "@reduxjs/toolkit";
 export const getCurrentUser = createAsyncThunk(
   "auth/getCurrentUser",
   async (_, { rejectWithValue }) => {
-    try {
-      return await getUserAction();
-    } catch (error: any) {
-      return rejectWithValue(error?.message || "Failed to get user");
+    const result = await getUserAction();
+    if (!result.success) {
+      return rejectWithValue(result.error || "Failed to get user");
     }
+    return result.data;
   },
 );
 
 export const signupUser = createAsyncThunk(
   "auth/signupUser",
   async (data: SignupFormData, { rejectWithValue }) => {
-    try {
-      const user = await signup(data);
-      return user;
-    } catch (error: any) {
-      return rejectWithValue(
-        error.message || "Error in network or server try again later",
-      );
+    const result = await signup(data);
+    if (!result.success) {
+      return rejectWithValue(result.error || "Error in network or server try again later");
     }
+    return result.data;
   },
 );
 
 export const loginUser = createAsyncThunk(
   "auth/loginUser",
   async (data: LoginFormData, { rejectWithValue }) => {
-    try {
-      const user = await login(data);
-
-      return user;
-    } catch (error: any) {
-      return rejectWithValue(
-        error.message || "Error in network or server try again later",
-      );
+    const result = await login(data);
+    if (!result.success) {
+      return rejectWithValue(result.error || "Error in network or server try again later");
     }
+    return result.data;
   },
 );
 
 export const logoutUser = createAsyncThunk(
   "auth/logoutUser",
   async (_, { rejectWithValue }) => {
-    try {
-      const result = await logoutAction();
-
-      return result;
-    } catch (error: any) {
-      return rejectWithValue(error?.message || "Logout failed");
+    const result = await logoutAction();
+    if (!result.success) {
+      return rejectWithValue(result.error || "Logout failed");
     }
+    return result;
   },
 );

@@ -10,7 +10,7 @@ export async function getUserAction() {
     const token = cookieStore.get(accessToken)?.value;
 
     if (!token) {
-      throw new Error("No access token found");
+      return { success: false, error: "No access token found" };
     }
 
     const res = await apiFetch({
@@ -21,8 +21,8 @@ export async function getUserAction() {
       },
     });
 
-    return res.data;
-  } catch (error) {
-    throw typeof error === "string" ? error : (error as Error).message || "Failed to fetch user";
+    return { success: true, data: res.data };
+  } catch (error: any) {
+    return { success: false, error: error?.message || error || "Failed to fetch user" };
   }
 }

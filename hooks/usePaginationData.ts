@@ -4,10 +4,14 @@ import toast from "react-hot-toast";
 
 type Status = "loading" | "success" | "error";
 
-type FunctionCall = (params: Record<string, unknown>) => Promise<{
-  data: any[];
-  totalCount: number;
-}>;
+type FunctionCallResult = {
+  success: boolean;
+  data?: any[];
+  totalCount?: number;
+  error?: string;
+};
+
+type FunctionCall = (params: Record<string, unknown>) => Promise<FunctionCallResult>;
 
 export const usePaginationData = (
   functionCall: FunctionCall,
@@ -86,6 +90,11 @@ export const usePaginationData = (
       const page = isMobile ? 1 : desktopPage;
 
       const result = await fetchData(page);
+      if (!result.success) {
+        setError(result.error);
+        setStatus("error");
+        return;
+      }
       console.log(result.data);
       console.log(result.totalCount);
       setData(result.data ?? []);
@@ -113,6 +122,12 @@ export const usePaginationData = (
       const page = isMobile ? 1 : desktopPage;
 
       const result = await fetchData(page);
+
+      if (!result.success) {
+        setStatus("error");
+        setError(result.error);
+        return;
+      }
 
       setData(result.data ?? []);
       setTotalCount(result.totalCount ?? 0);
@@ -162,6 +177,11 @@ export const usePaginationData = (
 
       const result = await fetchData(nextPage);
 
+      if (!result.success) {
+        toast.error(result.error);
+        return;
+      }
+
       const newItems = result.data ?? [];
 
       if (newItems.length === 0) {
@@ -177,7 +197,7 @@ export const usePaginationData = (
       setData((prev) => {
         const updated = [...prev, ...newItems];
 
-        hasMoreRef.current = updated.length < result.totalCount;
+        hasMoreRef.current = updated.length < result.totalCount!;
 
         return updated;
       });

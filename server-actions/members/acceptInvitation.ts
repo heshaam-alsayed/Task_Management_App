@@ -12,7 +12,7 @@ export const AcceptInvitationAction = async (body: body) => {
     const cookieStore = await cookies();
     const userToken = cookieStore.get(accessToken)?.value;
     if (!userToken) {
-      throw "Unauthorized: missing access token";
+      return { success: false, error: "Unauthorized: missing access token" };
     }
     const result = await apiFetch({
       path: `/rest/v1/rpc/accept_invitation`,
@@ -23,8 +23,8 @@ export const AcceptInvitationAction = async (body: body) => {
       },
       body: JSON.stringify(body),
     });
-    return result.data;
-  } catch (error) {
-    throw error || "Network or internal server error";
+    return { success: true, data: result.data };
+  } catch (error: any) {
+    return { success: false, error: error?.message || error || "Network or internal server error" };
   }
 };

@@ -15,8 +15,8 @@ export async function getOneProjectAction(projectId: string) {
       },
     });
 
-    return result.data;
-  } catch (error) {
-    throw error || "Error in netwok or internal server";
+    return { success: true, data: result.data };
+  } catch (error: any) {
+    return { success: false, error: error?.message || error || "Error in network or internal server" };
   }
 }

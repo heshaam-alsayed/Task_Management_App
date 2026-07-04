@@ -49,7 +49,12 @@ export const useProjectForm = (mode?: string) => {
         setLoadingProject(true);
 
         const res = await getOneProjectAction(projectId);
-        const project = res?.[0];
+        if (!res.success) {
+          toast.error(res.error || "Failed to load project");
+          return;
+        }
+
+        const project = res.data?.[0];
 
         if (!project) return;
 
@@ -79,11 +84,19 @@ export const useProjectForm = (mode?: string) => {
       };
       console.log(data);
       if (mode !== "add") {
-        await editOneProjectAction(projectId, body);
+        const result = await editOneProjectAction(projectId, body);
+        if (!result.success) {
+          toast.error(result.error || "Error saving project");
+          return;
+        }
         toast.success("Project updated successfully");
         router.push("/project");
       } else {
-        await addNewProjectAction(body);
+        const result = await addNewProjectAction(body);
+        if (!result.success) {
+          toast.error(result.error || "Error saving project");
+          return;
+        }
         toast.success("Project created successfully");
         form.reset();
         router.push("/project");

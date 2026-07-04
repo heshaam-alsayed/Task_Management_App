@@ -10,7 +10,7 @@ export const addNewTaskAction = async (body: NewTaskFormData) => {
     const cookieStore = await cookies();
     const token = cookieStore.get(accessToken)?.value;
     if (!token) {
-      throw "Unauthorized: missing access token";
+      return { success: false, error: "Unauthorized: missing access token" };
     }
     const result = await apiFetch({
       path: `/rest/v1/tasks`,
@@ -23,8 +23,8 @@ export const addNewTaskAction = async (body: NewTaskFormData) => {
     });
 
   
-    return result.data;
-  } catch (error) {
-    throw error;
+    return { success: true, data: result.data };
+  } catch (error: any) {
+    return { success: false, error: error?.message || error || "Network or internal server error" };
   }
 };

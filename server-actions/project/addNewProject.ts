@@ -8,14 +8,14 @@ import { cookies } from "next/headers";
 export default async function addNewProjectAction(
   projectFormData: ProjectFormData,
 ) {
-  const cookieStore = await cookies();
-  const token = cookieStore.get(accessToken)?.value;
-
-  if (!token) {
-    throw "Unauthorized: missing access token";
-  }
-
   try {
+    const cookieStore = await cookies();
+    const token = cookieStore.get(accessToken)?.value;
+
+    if (!token) {
+      return { success: false, error: "Unauthorized: missing access token" };
+    }
+
     const res = await apiFetch({
       method: "POST",
       path: "/rest/v1/projects",
@@ -25,8 +25,8 @@ export default async function addNewProjectAction(
       body: JSON.stringify(projectFormData),
     });
 
-    return res.data;
-  } catch (error) {
-    throw error || "Network or internal server error";
+    return { success: true, data: res.data };
+  } catch (error: any) {
+    return { success: false, error: error?.message || error || "Network or internal server error" };
   }
 }
