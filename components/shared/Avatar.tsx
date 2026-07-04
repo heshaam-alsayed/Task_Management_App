@@ -40,7 +40,7 @@ export default function Avatar({ user }: Props) {
       logoutUser()
     ).unwrap();
 
-    toast.success( result.message || "logout success");
+    toast.success( result?.message || "logout success");
     router.replace("/login");
   } catch (error) {
     toast.error(

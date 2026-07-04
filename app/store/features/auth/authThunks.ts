@@ -45,6 +45,6 @@ export const logoutUser = createAsyncThunk(
     if (!result.success) {
       return rejectWithValue(result.error || "Logout failed");
     }
-    return result;
+    return result.data;
   },
 );

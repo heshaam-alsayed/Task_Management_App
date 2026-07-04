@@ -91,7 +91,7 @@ export const usePaginationData = (
 
       const result = await fetchData(page);
       if (!result.success) {
-        setError(result.error);
+        setError(result.error || null);
         setStatus("error");
         return;
       }
@@ -125,7 +125,7 @@ export const usePaginationData = (
 
       if (!result.success) {
         setStatus("error");
-        setError(result.error);
+        setError(result.error || null);
         return;
       }
 
@@ -178,7 +178,7 @@ export const usePaginationData = (
       const result = await fetchData(nextPage);
 
       if (!result.success) {
-        toast.error(result.error);
+        toast.error(result.error || "Something went wrong");
         return;
       }
 
